@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TRUST ISSUES — 25 Zero-Repeat Troll Levels™</title>
+  <style>
+    :root {
+      --bg: #0f1016;
+      --panel: #171923;
+      --panel-2: #1f2230;
+      --border: #2d3247;
+      --text: #f3f4f8;
+      --muted: #9aa3b8;
+      --accent: #ff5d47;
+      --accent-2: #ffb84d;
+      --mint: #38e8a8;
+      --purple: #a78bfa;
+      --sky: #38bdf8;
+      --danger: #ff3b5c;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top, #1b1e2e 0%, #0d0e14 70%);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 12px 14px;
+      gap: 10px;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(23, 25, 35, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 9px; }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), #c92a49);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(255, 93, 71, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .brand-text span { font-size: 11px; color: var(--muted); }
+
+    .stats { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .pill .lbl { color: var(--muted); font-weight: 500; }
+    .pill.trust-low { border-color: rgba(255, 59, 92, 0.5); color: #ff8095; }
+    .pill.act-pill { border-color: rgba(255, 184, 77, 0.4); color: var(--accent-2); }
+
+    .controls-bar { display: flex; align-items: center; gap: 6px; }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: #282c3f; border-color: #454d6e; }
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #e03e52);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 93, 71, 0.35);
+    }
+
+    .btn-primary:hover { background: linear-gradient(135deg, #ff705c, #eb4b5f); }
+    .btn-warn { border-color: rgba(255, 184, 77, 0.4); color: var(--accent-2); }
+    .btn-danger { border-color: rgba(255, 59, 92, 0.45); color: #ff8095; }
+
+    .narrator-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(31, 34, 48, 0.95), rgba(23, 25, 35, 0.95));
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 9px 13px;
+      min-height: 50px;
+    }
+
+    .narrator-face {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #262a3d;
+      border: 1px solid #3c425f;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .narrator-face.pop { transform: scale(1.18) rotate(-6deg); }
+    .narrator-content { flex: 1; min-width: 0; }
+    .narrator-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .narrator-text { font-size: 13.5px; line-height: 1.35; color: #eef1fa; font-weight: 500; }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 66vh;
+      background: #12141e;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      margin: 0 auto;
+    }
+
+    canvas#gameCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 12, 18, 0.86);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 10;
+    }
+
+    .overlay.hidden { display: none; }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 20px 18px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      max-height: 94%;
+      overflow-y: auto;
+    }
+
+    .card.wide { max-width: 680px; }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: rgba(255, 184, 77, 0.12);
+      border: 1px solid rgba(255, 184, 77, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 { margin: 0 0 8px; font-size: 25px; font-weight: 900; letter-spacing: -0.02em; }
+    .card p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+
+    .act-pills-preview {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .act-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .keys-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kbd {
+      background: var(--panel-2);
+      border: 1px solid #3c425f;
+      border-bottom-width: 3px;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    .card-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .card-actions .btn { padding: 9px 16px; font-size: 13px; }
+
+    .act-tabs {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+
+    .act-tab {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .act-tab:hover { color: var(--text); border-color: #4f587d; }
+    .act-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin: 0 0 14px;
+      text-align: left;
+      max-height: 230px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .lvl-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lvl-item:hover { border-color: var(--accent); background: #272b3d; }
+    .lvl-item.current { border-color: var(--accent-2); background: rgba(255, 184, 77, 0.1); }
+    .lvl-item.cleared .lvl-num { color: var(--mint); }
+
+    .lvl-num {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .lvl-name {
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+    .cert-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 6px; }
+    .cert-val { font-size: 18px; font-weight: 800; color: var(--accent-2); }
+    .cert-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .touch-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 4px; }
+    .touch-group { display: flex; gap: 10px; align-items: center; }
+
+    .touch-btn {
+      width: 62px;
+      height: 50px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 4px 0 #0a0b10;
+      transition: transform 0.06s ease, background 0.1s ease;
+    }
+
+    .touch-btn:active, .touch-btn.pressed {
+      transform: translateY(2px);
+      background: #2b3045;
+      border-color: var(--accent);
+    }
+
+    .touch-btn.jump-btn {
+      width: 96px;
+      background: linear-gradient(135deg, rgba(255, 93, 71, 0.25), rgba(224, 62, 82, 0.25));
+      border-color: rgba(255, 93, 71, 0.5);
+      font-size: 14px;
+      letter-spacing: 0.05em;
+    }
+
+    .hint-footer { font-size: 11.5px; color: var(--muted); text-align: center; }
+
+    @media (max-width: 640px) {
+      .app-shell { padding: 8px; gap: 8px; }
+      .brand-text span { display: none; }
+      .card h2 { font-size: 21px; }
+      .level-grid { grid-template-columns: 1fr; max-height: 190px; }
+      .hint-footer { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">😈</div>
+        <div class="brand-text">
+          <h1>TRUST ISSUES</h1>
+          <span>25 Zero-Repeat, 100% Honest Levels™</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="pill act-pill" id="hudAct">CH. 1</div>
+        <div class="pill"><span class="lbl">LVL</span> <span id="hudLevel">1 / 25</span></div>
+        <div class="pill"><span class="lbl">DEATHS</span> <span id="hudDeaths">0</span></div>
+        <div class="pill" id="trustPill"><span class="lbl">TRUST</span> <span id="hudTrust">100%</span></div>
+        <div class="pill"><span class="lbl">TIME</span> <span id="hudTime">00:00</span></div>
+      </div>
+
+      <div class="controls-bar">
+        <button class="btn" id="btnRestart" title="Restart Level (R)">↺ Retry</button>
+        <button class="btn" id="btnMute" title="Toggle Sound (M)">🔊</button>
+      </div>
+    </header>
+
+    <section class="narrator-bar" aria-live="polite">
+      <div class="narrator-face" id="narratorFace">😏</div>
+      <div class="narrator-content">
+        <div class="narrator-tag" id="narratorTag">THE ARCHITECT • TOTALLY ON YOUR SIDE</div>
+        <div class="narrator-text" id="narratorText">Welcome! 25 completely unique levels—zero recycled traps, maximum betrayal.</div>
+      </div>
+    </section>
+
+    <main class="stage-wrap" id="stageWrap">
+      <canvas id="gameCanvas"></canvas>
+
+      <div class="overlay" id="startOverlay">
+        <div class="card">
+          <div class="card-badge">25 Zero-Repeat Levels • 25 Unique Mechanics</div>
+          <h2>TRUST ISSUES</h2>
+          <p>
+            Every single level has its own twist—shadow clones, lights-out flashlights,
+            teleport portals, wind gusts, ice floors, crushing ceilings, shrink rays, and 5 unique bosses.
+          </p>
+          <div class="act-pills-preview">
+            <span class="act-chip">1–5 Smooth Sailing</span>
+            <span class="act-chip">6–10 Quick Sync</span>
+            <span class="act-chip">11–15 On Hold</span>
+            <span class="act-chip">16–20 Burnout</span>
+            <span class="act-chip">21–25 Final Notice</span>
+          </div>
+          <div class="keys-row">
+            <span><span class="kbd">A</span> <span class="kbd">D</span> or <span class="kbd">←</span> <span class="kbd">→</span> Move</span>
+            <span><span class="kbd">W</span> / <span class="kbd">↑</span> / <span class="kbd">Space</span> Jump</span>
+            <span><span class="kbd">R</span> Retry</span>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-primary" id="btnStartGame">I Trust You (Start)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="victoryOverlay">
+        <div class="card">
+          <div class="card-badge">Certificate of Emotional Damage</div>
+          <h2 id="victoryTitle">You Survived All 25 Unique Levels!</h2>
+          <p id="victoryRoast">Shadow clones, blackout rooms, shrink tunnels, crushers, and 5 different bosses—and you beat them all.</p>
+          <div class="cert-grid">
+            <div class="cert-box">
+              <div class="cert-val" id="certDeaths">0</div>
+              <div class="cert-lbl">Total Deaths</div>
+            </div>
+            <div class="cert-box">
+              <div class="cert-val" id="certTrust">0%</div>
+              <div class="cert-lbl">Trust Left</div>
+            </div>
+            <div class="cert-box">
+              <div class="cert-val" id="certTime">00:00</div>
+              <div class="cert-lbl">Clear Time</div>
+            </div>
+          </div>
+          <p id="certRank" style="color: var(--mint); font-weight: 700; margin-bottom: 16px;"></p>
+          <div class="card-actions">
+            <button class="btn btn-primary" id="btnPlayAgain">Suffer Again (Lvl 1)</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="touch-bar">
+      <div class="touch-group">
+        <button class="touch-btn" id="touchLeft" aria-label="Move Left">◀</button>
+        <button class="touch-btn" id="touchRight" aria-label="Move Right">▶</button>
+      </div>
+      <div class="hint-footer">Arrow Keys / WASD + Space • R to Retry • M to Mute • Trust Nothing.</div>
+      <div class="touch-group">
+        <button class="touch-btn jump-btn" id="touchJump" aria-label="Jump">JUMP ▲</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================
+      // CONSTANTS & VISUAL THEMES
+      // =========================================================
+      const W = 960;
+      const H = 540;
+      const GRAVITY = 1550;
+      const MOVE_SPEED = 285;
+      const ACCEL = 2300;
+      const FRICTION = 2400;
+      const ICE_FRICTION = 260;
+      const JUMP_VEL = -575;
+      const BOUNCE_VEL = -775;
+      const COYOTE_TIME = 0.095;
+      const JUMP_BUFFER = 0.11;
+      const TOTAL_LEVELS = 25;
+
+      const CHAPTERS = [
+        { short: "CH 1: SMOOTH SAILING", color: "#38e8a8" },
+        { short: "CH 2: QUICK SYNC", color: "#38bdf8" },
+        { short: "CH 3: ON HOLD", color: "#a78bfa" },
+        { short: "CH 4: BURNOUT", color: "#ffb84d" },
+        { short: "CH 5: FINAL NOTICE", color: "#ff3b5c" }
+      ];
+
+      const THEMES = {
+        cubicle:   { bg1: "#111b26", bg2: "#0a1017", plat: "#213142", trim: "#38bdf8", accent: "#7dd3fc", style: "cubicle" },
+        coffee:    { bg1: "#241914", bg2: "#130d0a", plat: "#3a2820", trim: "#ffb84d", accent: "#fcd34d", style: "coffee" },
+        rain:      { bg1: "#10162b", bg2: "#090c18", plat: "#1f2944", trim: "#60a5fa", accent: "#93c5fd", style: "rain" },
+        neon:      { bg1: "#1b0d29", bg2: "#0c0614", plat: "#2d1844", trim: "#f472b6", accent: "#c084fc", style: "neon" },
+        blueprint: { bg1: "#0e294b", bg2: "#081930", plat: "#173c6b", trim: "#e0f2fe", accent: "#bae6fd", style: "blueprint" },
+        sunset:    { bg1: "#331726", bg2: "#140b16", plat: "#452232", trim: "#fb923c", accent: "#fdba74", style: "sunset" },
+        terminal:  { bg1: "#08170e", bg2: "#040b07", plat: "#112b1b", trim: "#34d399", accent: "#6ee7b7", style: "terminal" },
+        gold:      { bg1: "#1f152b", bg2: "#0e0914", plat: "#332445", trim: "#ffd166", accent: "#fde68a", style: "gold" }
+      };
+
+      // =========================================================
+      // WEB AUDIO SYNTHESIZER
+      // =========================================================
+      const AudioFX = {
+        ctx: null,
+        muted: false,
+        unlock() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        },
+        tone(freq, endFreq, dur, type = 'square', vol = 0.12, delay = 0) {
+          if (this.muted || !this.ctx) return;
+          try {
+            const t = this.ctx.currentTime + delay;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, t);
+            if (endFreq !== freq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), t + dur);
+            gain.gain.setValueAtTime(vol, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            osc.connect(gain); gain.connect(this.ctx.destination);
+            osc.start(t); osc.stop(t + dur + 0.01);
+          } catch (_) {}
+        },
+        jump() { this.tone(240, 520, 0.12, 'triangle', 0.14); },
+        trap() { this.tone(420, 140, 0.14, 'sawtooth', 0.11); },
+        boing() { this.tone(180, 780, 0.24, 'sine', 0.17); },
+        portal() { this.tone(300, 960, 0.18, 'sine', 0.14); },
+        flip() {
+          this.tone(520, 260, 0.15, 'triangle', 0.13);
+          this.tone(260, 620, 0.15, 'triangle', 0.11, 0.08);
+        },
+        coin() { this.tone(880, 1320, 0.1, 'sine', 0.12); },
+        death() {
+          this.tone(310, 270, 0.12, 'sawtooth', 0.12, 0);
+          this.tone(250, 180, 0.18, 'sawtooth', 0.12, 0.1);
+          this.tone(160, 75, 0.28, 'sawtooth', 0.12, 0.22);
+        },
+        win() {
+          this.tone(440, 440, 0.1, 'triangle', 0.13, 0);
+          this.tone(554, 554, 0.1, 'triangle', 0.13, 0.09);
+          this.tone(659, 659, 0.1, 'triangle', 0.13, 0.18);
+          this.tone(880, 880, 0.26, 'triangle', 0.15, 0.27);
+        },
+        fakeWin() {
+          this.tone(440, 440, 0.09, 'triangle', 0.12, 0);
+          this.tone(554, 554, 0.09, 'triangle', 0.12, 0.08);
+          this.tone(466, 220, 0.3, 'sawtooth', 0.14, 0.17);
+        }
+      };
+
+      const DEATH_ROASTS = [
+        "Let's put a pin in that death and circle back in Q4.",
+        "Per my last email, those spikes are mandatory.",
+        "We were impressed by your jump, unfortunately we moved forward with a floor.",
+        "Entry-level jump requires 10 years of mid-air experience.",
+        "Don't worry, we're a 'family' here—a family that drops you into pits.",
+        "You died outside business hours. That's unpaid overtime.",
+        "Your bank balance and your survival rate have a lot in common.",
+        "Ghosted by HR and the floor in the same afternoon.",
+        "Have you tried synergy? Because jumping clearly isn't working.",
+        "Put 'Resilient Gravity Tester' on your bio.",
+        "10/10 confidence. 0/10 survival.",
+        "Plot twist: the floor wasn't emotionally ready for that commitment."
+      ];
+
+      const CLEAR_ROASTS = [
+        "Cleared! Your reward is a 0% raise and one cold pizza slice.",
+        "Humbled and thrilled to announce you survived a single screen.",
+        "Wait—you actually made it? Let me check if the trap was plugged in.",
+        "Nice! Don't get too comfortable, the next trick is completely different.",
+        "Look at you, developing healthy paranoia! I'm almost proud."
+      ];
+
+      function mkLevel(id, theme, name, intro, face, cfg) {
+        return {
+          id,
+          act: Math.floor((id - 1) / 5),
+          theme: THEMES[theme] || THEMES.cubicle,
+          name,
+          intro,
+          face,
+          gravScale: cfg.gravScale || 1,
+          dark: !!cfg.dark,
+          shadow: !!cfg.shadow,
+          wind: cfg.wind || null,
+          crusher: cfg.crusher || null,
+          spawn: cfg.spawn || { x: 65, y: 388 },
+          door: cfg.door || { x: 860, y: 366, w: 42, h: 64 },
+          realPortal: cfg.realPortal || null,
+          fakeBanner: cfg.fakeBanner || null,
+          signs: cfg.signs || [],
+          decoNotes: cfg.decoNotes || [],
+          platforms: cfg.platforms || [],
+          spikes: cfg.spikes || [],
+          lasers: cfg.lasers || [],
+          portals: cfg.portals || [],
+          checkpoints: cfg.checkpoints || [],
+          switches: cfg.switches || [],
+          coins: cfg.coins || [],
+          zones: cfg.zones || [],
+          saws: cfg.saws || []
+        };
+      }
+
+      // =========================================================
+      // 25 ZERO-REPEAT LEVELS (EVERY LEVEL HAS ITS OWN MECHANIC!)
+      // =========================================================
+      function buildLevel(idx) {
+        const n = idx + 1;
+        switch (n) {
+          // -------------------------------------------------------
+          // CH 1 (1–5): SMOOTH SAILING
+          // -------------------------------------------------------
+          case 1:
+            return mkLevel(1, "blueprint", "Onboarding Day 1", "Welcome! Just walk to the green door. Everything here is 100% up to code.", "😇", {
+              door: { x: 845, y: 366, w: 42, h: 64 },
+              signs: [
+                { x: 245, y: 375, text: "SAFE BRIDGE →", color: "#38e8a8" },
+                { x: 565, y: 345, text: "TRUST ME BRO", color: "#ffb84d" }
+              ],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 335, h: 110, type: "solid" },
+                { id: "t1", x: 335, y: 430, w: 120, h: 110, type: "fall", triggerX: 300, triggered: false, vy: 0, msg: "Oops, forgot the bolts!" },
+                { id: "p2", x: 455, y: 430, w: 155, h: 110, type: "solid" },
+                { id: "t2", x: 610, y: 430, w: 115, h: 110, type: "fall", triggerX: 585, triggered: false, vy: 0, msg: "You fell for it TWICE?!" },
+                { id: "p3", x: 725, y: 430, w: 235, h: 110, type: "solid" }
+              ],
+              coins: [{ x: 225, y: 390, r: 12, collected: false, fake: false, msg: "A real coin! See? I'm totally trustworthy." }]
+            });
+
+          case 2:
+            return mkLevel(2, "coffee", "Climbing The Ladder", "A vertical climb! Hop up the cozy ledges—just don't linger on the middle step.", "🪜", {
+              spawn: { x: 60, y: 438 },
+              door: { x: 850, y: 116, w: 42, h: 64 },
+              signs: [{ x: 110, y: 420, text: "UP WE GO ↗", color: "#ffb84d" }],
+              platforms: [
+                { id: "p1", x: 0, y: 480, w: 240, h: 60, type: "solid" },
+                { id: "p2", x: 210, y: 405, w: 145, h: 22, type: "solid" },
+                { id: "p3", x: 390, y: 335, w: 145, h: 22, type: "crumble", timer: 0, crumbling: false, vy: 0 },
+                { id: "p4", x: 575, y: 265, w: 145, h: 22, type: "solid" },
+                { id: "p5", x: 760, y: 180, w: 200, h: 26, type: "solid" }
+              ],
+              spikes: [{ id: "s1", x: 635, y: 241, w: 28, h: 24, dir: "up", hidden: false, activeY: 241, curY: 241 }]
+            });
+
+          case 3:
+            return mkLevel(3, "cubicle", "Could've Been An Email", "A giant 'MANDATORY SYNC' wall blocks the hallway. Or does it? Try walking straight through.", "💼", {
+              signs: [
+                { x: 345, y: 205, text: "MANDATORY 2-HR SYNC", color: "#38bdf8" },
+                { x: 365, y: 226, text: "(TOTALLY POINTLESS)", color: "#64748b" }
+              ],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 435, h: 110, type: "solid" },
+                { id: "fw1", x: 405, y: 240, w: 58, h: 190, type: "fakeWall", label: "MEETING", revealed: false, msg: "Yep! That meeting was completely empty." },
+                { id: "t1", x: 485, y: 430, w: 115, h: 110, type: "fall", triggerX: 465, triggered: false, vy: 0, msg: "Wait—the budget just dropped!" },
+                { id: "p2", x: 600, y: 430, w: 360, h: 110, type: "solid" }
+              ],
+              spikes: [{ id: "s1", x: 720, y: 406, w: 28, h: 24, dir: "up", hidden: false, activeY: 406, curY: 406 }]
+            });
+
+          case 4:
+            return mkLevel(4, "rain", "The Treadmill", "Running as fast as you can just to stay in the same place. Fight the conveyor belts!", "🏃", {
+              signs: [{ x: 345, y: 335, text: "◄◄◄ BACKWARD CONVEYOR ◄◄◄", color: "#60a5fa" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 195, h: 110, type: "solid" },
+                { id: "cv1", x: 245, y: 415, w: 230, h: 24, type: "conveyor", pushVx: -135 },
+                { id: "cv2", x: 540, y: 390, w: 205, h: 24, type: "conveyor", pushVx: 145 },
+                { id: "p2", x: 805, y: 430, w: 155, h: 110, type: "solid" }
+              ],
+              spikes: [{ id: "s1", x: 630, y: 366, w: 26, h: 24, dir: "up", hidden: false, activeY: 366, curY: 366 }]
+            });
+
+          case 5:
+            return mkLevel(5, "gold", "Boss 1: The Shy Reply", "They promised to 'definitely get back to you.' Corner the runaway door!", "👻", {
+              door: { x: 430, y: 366, w: 42, h: 64, shy: true, phase: 0, vx: 0, vy: 0 },
+              signs: [{ x: 355, y: 315, text: "DON'T STARTLE IT", color: "#ffd166" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 300, h: 110, type: "solid" },
+                { id: "p2", x: 390, y: 430, w: 215, h: 110, type: "solid" },
+                { id: "p3", x: 695, y: 430, w: 265, h: 110, type: "solid" }
+              ],
+              spikes: [{ id: "s1", x: 525, y: 430, w: 30, h: 24, dir: "up", hidden: true, activeY: 406, curY: 436 }]
+            });
+
+          // -------------------------------------------------------
+          // CH 2 (6–10): QUICK SYNC
+          // -------------------------------------------------------
+          case 6:
+            return mkLevel(6, "terminal", "Laser Security", "Time your jumps through the pulsing firewall lasers. Even IT forgot the password.", "🔐", {
+              signs: [{ x: 330, y: 145, text: "FIREWALL ACTIVE (WAIT FOR BLINK)", color: "#34d399" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 960, h: 110, type: "solid" },
+                { id: "m1", x: 260, y: 350, w: 100, h: 20, type: "solid" },
+                { id: "m2", x: 540, y: 350, w: 100, h: 20, type: "solid" }
+              ],
+              lasers: [
+                { x: 305, y: 170, w: 12, h: 260, period: 2.4, phase: 0 },
+                { x: 585, y: 170, w: 12, h: 260, period: 2.4, phase: 1.2 },
+                { x: 760, y: 170, w: 12, h: 260, period: 2.4, phase: 0.6 }
+              ]
+            });
+
+          case 7:
+            return mkLevel(7, "neon", "Blinking Wi-Fi", "These platforms phase in and out like your Wi-Fi during a live screen share.", "📶", {
+              signs: [{ x: 110, y: 365, text: "TIMING IS EVERYTHING →", color: "#f472b6" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 185, h: 110, type: "solid" },
+                { id: "bl1", x: 235, y: 410, w: 125, h: 22, type: "blink", period: 2.8, phase: 0 },
+                { id: "bl2", x: 415, y: 380, w: 125, h: 22, type: "blink", period: 2.8, phase: 0.9 },
+                { id: "bl3", x: 595, y: 350, w: 125, h: 22, type: "blink", period: 2.8, phase: 1.8 },
+                { id: "p2", x: 785, y: 430, w: 175, h: 110, type: "solid" }
+              ]
+            });
+
+          case 8:
+            return mkLevel(8, "sunset", "Fast Track (+20%)", "Two paths! The shiny upper ledge has a giant bonus coin. Surely it isn't bait?", "🤑", {
+              signs: [
+                { x: 345, y: 175, text: "★ FAST TRACK (+20% BONUS) ★", color: "#ffd166" },
+                { x: 385, y: 405, text: "BORING HONEST ROUTE →", color: "#38e8a8" }
+              ],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 300, h: 110, type: "solid" },
+                { id: "b1", x: 195, y: 416, w: 52, h: 14, type: "bounce", label: "VIP" },
+                { id: "up1", x: 320, y: 240, w: 260, h: 22, type: "solid" },
+                { id: "lo1", x: 390, y: 430, w: 190, h: 110, type: "solid" },
+                { id: "p2", x: 675, y: 430, w: 285, h: 110, type: "solid" }
+              ],
+              spikes: [
+                { id: "bait1", x: 325, y: -40, w: 250, h: 28, dir: "down", hidden: true, activeY: 212, curY: -40, speed: 740 },
+                { id: "s1", x: 470, y: 406, w: 28, h: 24, dir: "up", hidden: false, activeY: 406, curY: 406 }
+              ],
+              coins: [{ x: 450, y: 205, r: 14, collected: false, fake: true, msg: "HAHA! The bonus was a pizza party made of spikes!" }]
+            });
+
+          case 9:
+            return mkLevel(9, "rain", "Slippery Slope", "NEW MECHANIC: Frozen ice floor! Zero friction—brake early or slide right into the spikes!", "🧊", {
+              signs: [{ x: 280, y: 345, text: "❄ ZERO FRICTION ICE ❄", color: "#93c5fd" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 170, h: 110, type: "solid" },
+                { id: "ice1", x: 170, y: 430, w: 320, h: 110, type: "ice" },
+                { id: "ice2", x: 565, y: 400, w: 215, h: 140, type: "ice" },
+                { id: "p2", x: 825, y: 430, w: 135, h: 110, type: "solid" }
+              ],
+              spikes: [
+                { id: "s1", x: 340, y: 406, w: 28, h: 24, dir: "up", hidden: false, activeY: 406, curY: 406 },
+                { id: "s2", x: 670, y: 376, w: 28, h: 24, dir: "up", hidden: false, activeY: 376, curY: 376 }
+              ]
+            });
+
+          case 10:
+            return mkLevel(10, "cubicle", "Boss 2: Unstable Popup", "Your internet is unstable! Surf the drifting error popup while dodging its roof spike!", "📹", {
+              signs: [{ x: 105, y: 355, text: "RIDE THE ERROR BOX →", color: "#7dd3fc" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 225, h: 110, type: "solid" },
+                { id: "pop1", x: 265, y: 375, w: 245, h: 86, type: "popupPlatform", minX: 250, maxX: 545, vx: 105, title: "📹 CALL ALERT", body: "Your connection is unstable." },
+                { id: "p2", x: 780, y: 430, w: 180, h: 110, type: "solid" }
+              ],
+              spikes: [{ id: "s1", x: 400, y: 351, w: 28, h: 24, dir: "up", hidden: false, activeY: 351, curY: 351, attachTo: "pop1", offsetX: 110 }]
+            });
+
+          // -------------------------------------------------------
+          // CH 3 (11–15): ON HOLD
+          // -------------------------------------------------------
+          case 11:
+            return mkLevel(11, "neon", "Opposite Day", "Left is right and right is left inside the purple alignment zone. Stay aligned!", "🙃", {
+              signs: [
+                { x: 340, y: 165, text: "⇄ SYNERGY REVERSAL ZONE ⇄", color: "#c084fc" },
+                { x: 760, y: 355, text: "NORMAL AGAIN!", color: "#38e8a8" }
+              ],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 245, h: 110, type: "solid" },
+                { id: "p2", x: 340, y: 405, w: 145, h: 135, type: "solid" },
+                { id: "p3", x: 575, y: 380, w: 145, h: 160, type: "solid" },
+                { id: "p4", x: 795, y: 430, w: 165, h: 110, type: "solid" }
+              ],
+              spikes: [
+                { id: "s1", x: 400, y: 381, w: 28, h: 24, dir: "up", hidden: false, activeY: 381, curY: 381 },
+                { id: "s2", x: 635, y: 356, w: 28, h: 24, dir: "up", hidden: false, activeY: 356, curY: 356 }
+              ],
+              zones: [{ x: 245, y: 0, w: 480, h: 540, type: "reverse" }]
+            });
+
+          case 12:
+            return mkLevel(12, "blueprint", "Work-Life Balance", "We value balance—so we flipped your entire gravity upside down!", "⚖️", {
+              signs: [
+                { x: 180, y: 365, text: "FLIP ↑", color: "#38bdf8" },
+                { x: 675, y: 120, text: "FLIP ↓", color: "#38e8a8" }
+              ],
+              platforms: [
+                { id: "f1", x: 0, y: 430, w: 265, h: 110, type: "solid" },
+                { id: "f2", x: 655, y: 430, w: 305, h: 110, type: "solid" },
+                { id: "c1", x: 175, y: 0, w: 590, h: 65, type: "solid" },
+                { id: "cb", x: 445, y: 65, w: 52, h: 50, type: "solid" }
+              ],
+              spikes: [
+                { id: "s1", x: 325, y: 65, w: 32, h: 24, dir: "down", hidden: false, activeY: 65, curY: 65 },
+                { id: "s2", x: 575, y: 65, w: 32, h: 24, dir: "down", hidden: false, activeY: 65, curY: 65 }
+              ],
+              zones: [
+                { x: 195, y: 390, w: 52, h: 40, type: "gravFlip", targetGrav: -1 },
+                { x: 685, y: 65, w: 52, h: 40, type: "gravFlip", targetGrav: 1 }
+              ]
+            });
+
+          case 13:
+            return mkLevel(13, "sunset", "Headwind Hustle", "NEW MECHANIC: Periodic headwind gusts blow you backward! Jump when the wind calms!", "💨", {
+              wind: { period: 3.6, force: -165 },
+              signs: [{ x: 250, y: 155, text: "WATCH THE WIND STREAKS!", color: "#fdba74" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 210, h: 110, type: "solid" },
+                { id: "p2", x: 300, y: 400, w: 125, h: 140, type: "solid" },
+                { id: "p3", x: 515, y: 375, w: 125, h: 165, type: "solid" },
+                { id: "p4", x: 740, y: 430, w: 220, h: 110, type: "solid" }
+              ],
+              spikes: [{ id: "s1", x: 565, y: 351, w: 26, h: 24, dir: "up", hidden: false, activeY: 351, curY: 351 }]
+            });
+
+          case 14:
+            return mkLevel(14, "terminal", "Portal Roulette", "NEW MECHANIC: Sealed walls! Step into the cyan portal to warp past the barrier!", "🌀", {
+              signs: [
+                { x: 190, y: 345, text: "ENTER PORTAL →", color: "#38bdf8" },
+                { x: 545, y: 205, text: "MIND THE DROP!", color: "#34d399" }
+              ],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 340, h: 110, type: "solid" },
+                { id: "wall1", x: 340, y: 0, w: 45, h: 540, type: "solid" },
+                { id: "mid", x: 460, y: 270, w: 180, h: 24, type: "solid" },
+                { id: "wall2", x: 660, y: 0, w: 45, h: 360, type: "solid" },
+                { id: "p2", x: 420, y: 430, w: 540, h: 110, type: "solid" }
+              ],
+              portals: [
+                { x: 265, y: 365, w: 36, h: 62, tx: 495, ty: 225, color: "#38bdf8", label: "IN" },
+                { x: 590, y: 206, w: 36, h: 62, tx: 735, ty: 380, color: "#a78bfa", label: "WARP" }
+              ],
+              spikes: [{ id: "s1", x: 540, y: 406, w: 60, h: 24, dir: "up", hidden: false, activeY: 406, curY: 406 }]
+            });
+
+          case 15:
+            return mkLevel(15, "gold", "Boss 3: Crushing Targets", "NEW BOSS: The ceiling 'Q4 TARGETS' is slowly crushing the room! Sprint to the exit!", "🧱", {
+              crusher: { y: -120, minY: -120, maxY: 360, vy: 44, h: 130, label: "▼ Q4 TARGETS ▼" },
+              signs: [{ x: 240, y: 355, text: "RUN BEFORE IT LANDS! →", color: "#ffd166" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 280, h: 110, type: "solid" },
+                { id: "p2", x: 355, y: 430, w: 220, h: 110, type: "solid" },
+                { id: "p3", x: 650, y: 430, w: 310, h: 110, type: "solid" }
+              ],
+              spikes: [
+                { id: "s1", x: 450, y: 406, w: 28, h: 24, dir: "up", hidden: false, activeY: 406, curY: 406 },
+                { id: "s2", x: 745, y: 406, w: 28, h: 24, dir: "up", hidden: false, activeY: 406, curY: 406 }
+              ]
+            });
+
+          // -------------------------------------------------------
+          // CH 4 (16–20): BURNOUT
+          // -------------------------------------------------------
+          case 16:
+            return mkLevel(16, "cubicle", "Lights Out", "NEW MECHANIC: We forgot to pay the electricity bill! Use your tiny spotlight to spot traps!", "🔦", {
+              dark: true,
+              signs: [{ x: 115, y: 360, text: "WATCH YOUR STEP →", color: "#fde68a" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 260, h: 110, type: "solid" },
+                { id: "p2", x: 345, y: 395, w: 165, h: 145, type: "solid" },
+                { id: "p3", x: 590, y: 365, w: 140, h: 175, type: "solid" },
+                { id: "p4", x: 790, y: 430, w: 170, h: 110, type: "solid" }
+              ],
+              spikes: [
+                { id: "s1", x: 415, y: 371, w: 28, h: 24, dir: "up", hidden: false, activeY: 371, curY: 371 },
+                { id: "s2", x: 645, y: 341, w: 28, h: 24, dir: "up", hidden: false, activeY: 341, curY: 341 }
+              ]
+            });
+
+          case 17:
+            return mkLevel(17, "neon", "Past Regrets", "NEW MECHANIC: A shadow clone replays your exact path 1 second behind you. Never look back!", "👥", {
+              shadow: true,
+              signs: [{ x: 160, y: 345, text: "DON'T STOP OR BACKTRACK! →", color: "#f472b6" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 250, h: 110, type: "solid" },
+                { id: "p2", x: 330, y: 390, w: 150, h: 150, type: "solid" },
+                { id: "p3", x: 555, y: 350, w: 150, h: 190, type: "solid" },
+                { id: "p4", x: 775, y: 430, w: 185, h: 110, type: "solid" }
+              ],
+              spikes: [{ id: "s1", x: 395, y: 366, w: 26, h: 24, dir: "up", hidden: false, activeY: 366, curY: 366 }]
+            });
+
+          case 18:
+            return mkLevel(18, "terminal", "Full Transparency", "100% transparency means the bridge is literally invisible. Read the chalk notes!", "🕵️", {
+              signs: [{ x: 105, y: 360, text: "TRANSPARENT BRIDGE →", color: "#34d399" }],
+              decoNotes: [{ x: 505, y: 418, text: "↑ REAL GAP! JUMP!", color: "rgba(255,93,71,0.75)" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 205, h: 110, type: "solid" },
+                { id: "i1", x: 225, y: 425, w: 115, h: 24, type: "invisible", revealed: false, note: "we're family" },
+                { id: "i2", x: 365, y: 395, w: 120, h: 24, type: "invisible", revealed: false, note: "synergy!" },
+                { id: "i3", x: 590, y: 385, w: 125, h: 24, type: "invisible", revealed: false, note: "aligned" },
+                { id: "p2", x: 790, y: 430, w: 170, h: 110, type: "solid" }
+              ]
+            });
+
+          case 19:
+            return mkLevel(19, "coffee", "Fake Checkpoint", "NEW MECHANIC: A helpful green CHECKPOINT flag halfway! Definitely touch it... or jump over it!", "🚩", {
+              signs: [{ x: 405, y: 325, text: "★ SAVE POINT ★", color: "#38e8a8" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 400, h: 110, type: "solid" },
+                { id: "cpFall", x: 400, y: 430, w: 130, h: 110, type: "fall", triggerX: 9999, triggered: false, vy: 0 },
+                { id: "p2", x: 530, y: 430, w: 430, h: 110, type: "solid" }
+              ],
+              checkpoints: [{ x: 455, y: 374, w: 26, h: 56, triggered: false, fallId: "cpFall" }],
+              spikes: [{ id: "s1", x: 700, y: 406, w: 28, h: 24, dir: "up", hidden: false, activeY: 406, curY: 406 }]
+            });
+
+          case 20:
+            return mkLevel(20, "gold", "Boss 4: Approval Needed", "NEW BOSS: The exit is locked! Climb to the upper-left red button to unlock the gate!", "🔴", {
+              spawn: { x: 65, y: 448 },
+              door: { x: 865, y: 426, w: 42, h: 64 },
+              signs: [
+                { x: 115, y: 125, text: "PRESS FOR APPROVAL!", color: "#ff5d47" },
+                { x: 745, y: 360, text: "LOCKED GATE", color: "#ffd166" }
+              ],
+              platforms: [
+                { id: "f0", x: 0, y: 490, w: 960, h: 50, type: "solid" },
+                { id: "m1", x: 300, y: 410, w: 150, h: 20, type: "solid" },
+                { id: "m2", x: 490, y: 330, w: 150, h: 20, type: "solid" },
+                { id: "m3", x: 270, y: 250, w: 160, h: 20, type: "solid" },
+                { id: "m4", x: 60, y: 185, w: 170, h: 22, type: "solid" },
+                { id: "gate1", x: 785, y: 340, w: 24, h: 150, type: "gate", open: false }
+              ],
+              switches: [{ x: 125, y: 167, w: 44, h: 18, pressed: false, gateId: "gate1" }],
+              spikes: [{ id: "s1", x: 560, y: 466, w: 30, h: 24, dir: "up", hidden: false, activeY: 466, curY: 466 }]
+            });
+
+          // -------------------------------------------------------
+          // CH 5 (21–25): FINAL NOTICE
+          // -------------------------------------------------------
+          case 21:
+            return mkLevel(21, "coffee", "Bounce House", "Tall cubicle walls ahead—use the springy espresso pads and watch the ceiling spikes!", "☕", {
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 265, h: 110, type: "solid" },
+                { id: "b1", x: 195, y: 416, w: 54, h: 14, type: "bounce", label: "BREW" },
+                { id: "w1", x: 315, y: 290, w: 44, h: 250, type: "solid" },
+                { id: "p2", x: 425, y: 430, w: 170, h: 110, type: "solid" },
+                { id: "b2", x: 525, y: 416, w: 54, h: 14, type: "bounce", label: "SHOT" },
+                { id: "w2", x: 645, y: 290, w: 44, h: 250, type: "solid" },
+                { id: "p3", x: 755, y: 430, w: 205, h: 110, type: "solid" }
+              ],
+              spikes: [{ id: "s1", x: 515, y: 120, w: 74, h: 24, dir: "down", hidden: false, activeY: 120, curY: 120 }]
+            });
+
+          case 22:
+            return mkLevel(22, "blueprint", "Budget Cuts", "NEW MECHANIC: Step on the shrink pad to downsize yourself and squeeze under the tiny tunnel!", "🔬", {
+              signs: [
+                { x: 180, y: 350, text: "DOWNSIZE PAD ↓", color: "#a78bfa" },
+                { x: 435, y: 345, text: "TINY TUNNEL →", color: "#38e8a8" }
+              ],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 960, h: 110, type: "solid" },
+                // Low overhang: 28px clearance (normal player is 34px tall, shrunken is 19px tall!)
+                { id: "lowWall", x: 400, y: 120, w: 210, h: 282, type: "solid" }
+              ],
+              zones: [{ x: 225, y: 392, w: 54, h: 38, type: "shrink" }],
+              spikes: [{ id: "s1", x: 710, y: 406, w: 24, h: 24, dir: "up", hidden: false, activeY: 406, curY: 406 }]
+            });
+
+          case 23:
+            return mkLevel(23, "sunset", "5:59 PM Friday", "Someone touched Production at 5:59 PM! Drop down the crumbling terraces before the saw hits!", "🚨", {
+              spawn: { x: 85, y: 158 },
+              door: { x: 875, y: 366, w: 42, h: 64 },
+              signs: [{ x: 175, y: 160, text: "RUN DOWNHILL! ↘", color: "#fb923c" }],
+              platforms: [
+                { id: "c1", x: 30, y: 200, w: 210, h: 26, type: "crumble", timer: 0, crumbling: false, vy: 0 },
+                { id: "c2", x: 255, y: 280, w: 185, h: 26, type: "crumble", timer: 0, crumbling: false, vy: 0 },
+                { id: "c3", x: 470, y: 360, w: 185, h: 26, type: "crumble", timer: 0, crumbling: false, vy: 0 },
+                { id: "pEnd", x: 710, y: 430, w: 250, h: 110, type: "solid" }
+              ],
+              spikes: [{ id: "s1", x: 765, y: 406, w: 28, h: 24, dir: "up", hidden: false, activeY: 406, curY: 406 }],
+              saws: [{ x: -55, y: 175, r: 40, vx: 185, vy: 58, label: "5:59 PM", angle: 0, active: false }]
+            });
+
+          case 24:
+            return mkLevel(24, "rain", "Moonshot Project", "NEW MECHANIC: Floaty low-gravity! Leap effortlessly over giant skyscrapers and lasers!", "🌙", {
+              gravScale: 0.48,
+              signs: [{ x: 120, y: 350, text: "LOW GRAVITY! HOLD JUMP ↑", color: "#93c5fd" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 200, h: 110, type: "solid" },
+                { id: "t1", x: 280, y: 280, w: 95, h: 260, type: "solid" },
+                { id: "t2", x: 520, y: 210, w: 95, h: 330, type: "solid" },
+                { id: "p2", x: 765, y: 430, w: 195, h: 110, type: "solid" }
+              ],
+              lasers: [{ x: 445, y: 60, w: 12, h: 280, period: 2.3, phase: 0 }]
+            });
+
+          case 25:
+          default:
+            return mkLevel(25, "gold", "FINAL BOSS: Touch Grass", "Level 25! Step into the golden door to beat the game forever... (one last surprise!)", "🌿", {
+              door: { x: 790, y: 366, w: 46, h: 64, fakeFinal: true, triggered: false },
+              realPortal: { x: 105, y: 235, w: 46, h: 64, active: false },
+              fakeBanner: { active: false, y: -120, title: "🎉 YOU BEAT LIFE! (JK) 🎉", sub: "One last trip back! Hit the REAL green portal top-left!" },
+              signs: [{ x: 725, y: 325, text: "★ LIFE WINNER ★", color: "#ffd166" }],
+              platforms: [
+                { id: "p1", x: 0, y: 430, w: 280, h: 110, type: "solid" },
+                { id: "p2", x: 370, y: 400, w: 155, h: 140, type: "solid" },
+                { id: "p3", x: 615, y: 430, w: 345, h: 110, type: "solid" },
+                { id: "b1", x: 640, y: 416, w: 50, h: 14, type: "bounce", label: "FINAL!" },
+                { id: "ret1", x: 475, y: 335, w: 120, h: 20, type: "appearing", visible: false },
+                { id: "ret2", x: 280, y: 290, w: 120, h: 20, type: "appearing", visible: false },
+                { id: "ret3", x: 70, y: 300, w: 130, h: 20, type: "appearing", visible: false }
+              ],
+              spikes: [
+                { id: "s1", x: 435, y: 376, w: 28, h: 24, dir: "up", hidden: false, activeY: 376, curY: 376 },
+                { id: "finalSpike", x: 960, y: 406, w: 34, h: 24, dir: "up", hidden: true, activeY: 406, curY: 406, slideVx: 0 }
+              ]
+            });
+        }
+      }
+
+      // =========================================================
+      // GAME STATE
+      // =========================================================
+      const state = {
+        mode: 'menu',
+        levelIdx: 0,
+        selectedActTab: 0,
+        level: null,
+        deaths: 0,
+        levelDeaths: 0,
+        trust: 100,
+        elapsed: 0,
+        worldTime: 0,
+        clearedLevels: new Set(),
+        tombstones: [],
+        particles: [],
+        floatingTexts: [],
+        shadowTrail: [],
+        portalCd: 0,
+        shake: 0,
+        deadTimer: 0,
+        transTimer: 0,
+        rafId: null,
+        lastTime: 0,
+        player: null
+      };
+
+      const input = { left: false, right: false, jump: false, jumpBuffer: 0 };
+
+      try {
+        const saved = localStorage.getItem('trust_issues_cleared');
+        if (saved) JSON.parse(saved).forEach(n => { if (n < TOTAL_LEVELS) state.clearedLevels.add(n); });
+      } catch (_) {}
+
+      function saveProgress() {
+        try { localStorage.setItem('trust_issues_cleared', JSON.stringify([...state.clearedLevels])); } catch (_) {}
+      }
+
+      // =========================================================
+      // DOM ELEMENTS
+      // =========================================================
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const stageWrap = document.getElementById('stageWrap');
+
+      const hudAct = document.getElementById('hudAct');
+      const hudLevel = document.getElementById('hudLevel');
+      const hudDeaths = document.getElementById('hudDeaths');
+      const hudTrust = document.getElementById('hudTrust');
+      const trustPill = document.getElementById('trustPill');
+      const hudTime = document.getElementById('hudTime');
+
+      const narratorFace = document.getElementById('narratorFace');
+      const narratorTag = document.getElementById('narratorTag');
+      const narratorText = document.getElementById('narratorText');
+
+      const startOverlay = document.getElementById('startOverlay');
+      const victoryOverlay = document.getElementById('victoryOverlay');
+
+      const btnStartGame = document.getElementById('btnStartGame');
+      const btnRestart = document.getElementById('btnRestart');
+      const btnMute = document.getElementById('btnMute');
+      const btnPlayAgain = document.getElementById('btnPlayAgain');
+
+      const touchLeft = document.getElementById('touchLeft');
+      const touchRight = document.getElementById('touchRight');
+      const touchJump = document.getElementById('touchJump');
+
+      // =========================================================
+      // HELPERS
+      // =========================================================
+      function say(text, face = '😏', tag = 'THE ARCHITECT') {
+        narratorText.textContent = text;
+        narratorFace.textContent = face;
+        narratorTag.textContent = tag;
+        narratorFace.classList.remove('pop');
+        void narratorFace.offsetWidth;
+        narratorFace.classList.add('pop');
+      }
+
+      function addFloatText(x, y, text, color = '#ffb84d') {
+        state.floatingTexts.push({ x, y, text, color, life: 1.4, maxLife: 1.4 });
+      }
+
+      function spawnParticles(x, y, color, count = 16, speed = 220) {
+        for (let i = 0; i < count; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const s = (0.3 + Math.random() * 0.85) * speed;
+          state.particles.push({
+            x, y,
+            vx: Math.cos(a) * s, vy: Math.sin(a) * s - 60,
+            size: 3 + Math.random() * 5, color,
+            life: 0.45 + Math.random() * 0.45, maxLife: 0.9
+          });
+        }
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function updateHUD() {
+        const ch = CHAPTERS[Math.floor(state.levelIdx / 5)] || CHAPTERS[0];
+        hudAct.textContent = ch.short;
+        hudAct.style.color = ch.color;
+        hudAct.style.borderColor = ch.color + '66';
+        hudLevel.textContent = `${state.levelIdx + 1} / ${TOTAL_LEVELS}`;
+        hudDeaths.textContent = String(state.deaths);
+        hudTrust.textContent = `${state.trust}%`;
+        trustPill.classList.toggle('trust-low', state.trust <= 30);
+        hudTime.textContent = formatTime(state.elapsed);
+      }
+
+      function loadLevel(idx, resetLevelDeaths = false) {
+        state.levelIdx = idx;
+        state.selectedActTab = Math.floor(idx / 5);
+        state.level = buildLevel(idx);
+        if (resetLevelDeaths) state.levelDeaths = 0;
+
+        state.player = {
+          x: state.level.spawn.x,
+          y: state.level.spawn.y,
+          w: 26,
+          h: 34,
+          vx: 0,
+          vy: 0,
+          gravDir: 1,
+          shrunk: false,
+          onGround: false,
+          coyote: 0,
+          facing: 1,
+          squashX: 1,
+          squashY: 1,
+          riding: null,
+          alive: true
+        };
+
+        state.particles = [];
+        state.floatingTexts = [];
+        state.shadowTrail = [];
+        state.portalCd = 0;
+        state.shake = 0;
+        input.jumpBuffer = 0;
+
+        const ch = CHAPTERS[state.level.act] || CHAPTERS[0];
+        if (resetLevelDeaths || state.levelDeaths === 0) {
+          say(state.level.intro, state.level.face, `${ch.short} • LVL ${idx + 1}: ${state.level.name.toUpperCase()}`);
+        }
+        updateHUD();
+      }
+
+      function killPlayer(customMsg) {
+        if (!state.player || !state.player.alive || state.mode !== 'playing') return;
+        state.player.alive = false;
+        state.mode = 'dead';
+        state.deadTimer = 0.72;
+        state.deaths++;
+        state.levelDeaths++;
+        state.trust -= Math.min(20, 8 + Math.floor(state.levelIdx / 2));
+        state.shake = 12;
+
+        AudioFX.death();
+        spawnParticles(state.player.x + state.player.w / 2, state.player.y + state.player.h / 2, '#ff5d47', 22, 260);
+        spawnParticles(state.player.x + state.player.w / 2, state.player.y + state.player.h / 2, '#ffd166', 10, 180);
+
+        if (state.player.y < H - 10 && state.player.y > 0) {
+          state.tombstones.push({ x: state.player.x + 4, y: Math.min(410, state.player.y + 10), lvl: state.levelIdx });
+          if (state.tombstones.length > 24) state.tombstones.shift();
+        }
+
+        const roast = customMsg || DEATH_ROASTS[(state.deaths - 1) % DEATH_ROASTS.length];
+        const faces = ['😂', '😈', '💀', '🤡', '🙄'];
+        say(roast, faces[state.deaths % faces.length], `DEATH #${state.deaths} • TRUST: ${state.trust}%`);
+        updateHUD();
+      }
+
+      function completeLevel() {
+        if (state.mode !== 'playing') return;
+        state.clearedLevels.add(state.levelIdx);
+        saveProgress();
+        AudioFX.win();
+        spawnParticles(state.player.x + 13, state.player.y + 17, '#38e8a8', 28, 280);
+        spawnParticles(state.player.x + 13, state.player.y + 17, '#ffd166', 16, 220);
+
+        if (state.levelIdx >= TOTAL_LEVELS - 1) {
+          state.mode = 'victory';
+          showVictoryScreen();
+        } else {
+          state.mode = 'transition';
+          state.transTimer = 0.85;
+          say(CLEAR_ROASTS[state.levelIdx % CLEAR_ROASTS.length], '😒', `LEVEL ${state.levelIdx + 1} CLEARED`);
+        }
+      }
+
+      function showVictoryScreen() {
+        document.getElementById('certDeaths').textContent = String(state.deaths);
+        document.getElementById('certTrust').textContent = `${state.trust}%`;
+        document.getElementById('certTime').textContent = formatTime(state.elapsed);
+
+        let rank = "Rank: Certified Paranoia Master";
+        let roast = "You beat 25 completely unique traps without losing your mind. Truly unstoppable.";
+        if (state.deaths === 0) {
+          rank = "Rank: Literal Psychic (0 Deaths?!)";
+          roast = "Zero deaths across 25 unique levels?! You are officially overqualified for life.";
+        } else if (state.deaths <= 12) {
+          rank = "Rank: Suspiciously Competent Legend";
+          roast = "Barely a scratch across 25 unique twists. Even HR fears you.";
+        } else if (state.deaths <= 35) {
+          rank = "Rank: Battle-Hardened Realist";
+          roast = "You fell for plenty of lies, adapted fast, and conquered all 25 levels.";
+        } else {
+          rank = "Rank: Indestructible Optimist";
+          roast = `${state.deaths} deaths and you NEVER quit. Stubbornness truly defeats evil.`;
+        }
+
+        document.getElementById('certRank').textContent = rank;
+        document.getElementById('victoryRoast').textContent = roast;
+        say("25/25 unique levels beaten. Go touch grass now—you earned it!", "👏", "GRAND VICTORY");
+        victoryOverlay.classList.remove('hidden');
+      }
+
+      function aabb(a, b) {
+        return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      }
+
+      function isBlinkSolid(plat) {
+        return ((state.worldTime + (plat.phase || 0)) % plat.period) < plat.period * 0.65;
+      }
+
+      function isLaserActive(lz) {
+        return ((state.worldTime + (lz.phase || 0)) % lz.period) < lz.period * 0.45;
+      }
+
+      function isWindActive(wind) {
+        return wind && (state.worldTime % wind.period) < wind.period * 0.5;
+      }
+
+      // =========================================================
+      // UPDATE LOOP
+      // =========================================================
+      function update(dt) {
+        state.worldTime += dt;
+        if (state.portalCd > 0) state.portalCd -= dt;
+
+        for (let i = state.particles.length - 1; i >= 0; i--) {
+          const p = state.particles[i];
+          p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 650 * dt; p.life -= dt;
+          if (p.life <= 0) state.particles.splice(i, 1);
+        }
+        for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+          const ft = state.floatingTexts[i];
+          ft.y -= 28 * dt; ft.life -= dt;
+          if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+        }
+        if (state.shake > 0) state.shake = Math.max(0, state.shake - dt * 45);
+
+        if (state.mode === 'dead') {
+          state.deadTimer -= dt;
+          if (state.deadTimer <= 0) { loadLevel(state.levelIdx, false); state.mode = 'playing'; }
+          return;
+        }
+        if (state.mode === 'transition') {
+          state.transTimer -= dt;
+          if (state.transTimer <= 0) { loadLevel(state.levelIdx + 1, true); state.mode = 'playing'; }
+          return;
+        }
+        if (state.mode !== 'playing') return;
+
+        state.elapsed += dt;
+        updateHUD();
+
+        const p = state.player;
+        const lv = state.level;
+
+        // Zones (Reverse, GravFlip, Shrink)
+        let reversed = false;
+        for (const z of lv.zones) {
+          if (z.type === 'reverse' && aabb(p, z)) reversed = true;
+          if (z.type === 'gravFlip' && aabb(p, z) && p.gravDir !== z.targetGrav) {
+            p.gravDir = z.targetGrav; p.vy = 0; AudioFX.flip();
+            addFloatText(p.x, p.y - 10, p.gravDir < 0 ? "UP IS DOWN!" : "BACK TO EARTH!", "#38bdf8");
+          }
+          if (z.type === 'shrink' && !p.shrunk && aabb(p, z)) {
+            p.shrunk = true;
+            p.y += (p.h - 19);
+            p.w = 15; p.h = 19;
+            AudioFX.portal();
+            addFloatText(p.x, p.y - 14, "DOWNSIZED!", "#a78bfa");
+            say("Budget cut applied! Now you fit through the tiny tunnel.", "🔬", "MINI MODE");
+          }
+        }
+
+        // Horizontal movement (ice vs normal friction)
+        let moveDir = 0;
+        if (input.left) moveDir -= 1;
+        if (input.right) moveDir += 1;
+        if (reversed) moveDir = -moveDir;
+
+        const onIce = p.riding && p.riding.type === 'ice';
+        const curAccel = onIce ? 900 : ACCEL;
+        const curFric = onIce ? ICE_FRICTION : FRICTION;
+
+        if (moveDir !== 0) {
+          p.facing = moveDir;
+          p.vx += moveDir * curAccel * dt;
+          if (Math.abs(p.vx) > MOVE_SPEED) p.vx = moveDir * MOVE_SPEED;
+        } else {
+          const dec = curFric * dt;
+          if (Math.abs(p.vx) <= dec) p.vx = 0;
+          else p.vx -= Math.sign(p.vx) * dec;
+        }
+
+        // Wind gusts
+        if (isWindActive(lv.wind)) {
+          p.x += lv.wind.force * dt;
+        }
+
+        // Jump buffer & coyote time
+        if (input.jumpBuffer > 0) input.jumpBuffer -= dt;
+        if (p.onGround) p.coyote = COYOTE_TIME;
+        else p.coyote = Math.max(0, p.coyote - dt);
+
+        if (input.jumpBuffer > 0 && p.coyote > 0) {
+          p.vy = JUMP_VEL * p.gravDir;
+          p.onGround = false; p.coyote = 0; input.jumpBuffer = 0;
+          p.squashX = 0.78; p.squashY = 1.25;
+          AudioFX.jump();
+        }
+
+        if (!input.jump && ((p.gravDir === 1 && p.vy < -220) || (p.gravDir === -1 && p.vy > 220))) {
+          p.vy *= 0.86;
+        }
+
+        const effGrav = GRAVITY * (lv.gravScale || 1);
+        p.vy += effGrav * p.gravDir * dt;
+        if (p.gravDir === 1 && p.vy > 900) p.vy = 900;
+        if (p.gravDir === -1 && p.vy < -900) p.vy = -900;
+
+        p.squashX += (1 - p.squashX) * Math.min(1, dt * 14);
+        p.squashY += (1 - p.squashY) * Math.min(1, dt * 14);
+
+        // Dynamic platforms
+        for (const plat of lv.platforms) {
+          plat.prevX = plat.x; plat.prevY = plat.y;
+
+          if (plat.type === 'fall') {
+            if (!plat.triggered && p.x + p.w > plat.triggerX) {
+              plat.triggered = true; AudioFX.trap();
+              addFloatText(plat.x + 25, plat.y - 12, "BYE!", "#ff5d47");
+              if (plat.msg) say(plat.msg, "😈", "FLOOR STATUS: GONE");
+            }
+            if (plat.triggered) { plat.vy += 1200 * dt; plat.y += plat.vy * dt; }
+          } else if (plat.type === 'popupPlatform') {
+            plat.x += plat.vx * dt;
+            if (plat.x >= plat.maxX) { plat.x = plat.maxX; plat.vx = -Math.abs(plat.vx); }
+            if (plat.x <= plat.minX) { plat.x = plat.minX; plat.vx = Math.abs(plat.vx); }
+          } else if (plat.type === 'crumble') {
+            if (!plat.crumbling && p.riding === plat) {
+              plat.crumbling = true; plat.timer = 0.42; AudioFX.trap();
+            }
+            if (plat.crumbling) {
+              plat.timer -= dt;
+              if (plat.timer <= 0) { plat.vy += 1100 * dt; plat.y += plat.vy * dt; }
+            }
+          }
+        }
+
+        if (p.riding) {
+          p.x += (p.riding.x - p.riding.prevX);
+          p.y += (p.riding.y - p.riding.prevY);
+          if (p.riding.type === 'conveyor') p.x += p.riding.pushVx * dt;
+        }
+
+        // Move X
+        p.x += p.vx * dt;
+        if (p.x < 0) { p.x = 0; p.vx = 0; }
+        if (p.x + p.w > W) { p.x = W - p.w; p.vx = 0; }
+
+        for (const plat of lv.platforms) {
+          if (plat.type === 'appearing' && !plat.visible) continue;
+          if (plat.type === 'gate' && plat.open) continue;
+          if (plat.type === 'blink' && !isBlinkSolid(plat)) continue;
+          if (plat.type === 'fakeWall') {
+            if (!plat.revealed && aabb(p, plat)) {
+              plat.revealed = true; AudioFX.coin();
+              addFloatText(plat.x + 20, plat.y + 30, "FAKE!", "#38e8a8");
+              if (plat.msg) say(plat.msg, "😂", "ILLUSION");
+            }
+            continue;
+          }
+          if (plat.y > H + 40) continue;
+          if (aabb(p, plat)) {
+            if (p.vx > 0) { p.x = plat.x - p.w; p.vx = 0; }
+            else if (p.vx < 0) { p.x = plat.x + plat.w; p.vx = 0; }
+          }
+        }
+
+        // Move Y
+        const wasOnGround = p.onGround;
+        p.onGround = false; p.riding = null;
+        p.y += p.vy * dt;
+
+        for (const plat of lv.platforms) {
+          if (plat.type === 'appearing' && !plat.visible) continue;
+          if (plat.type === 'gate' && plat.open) continue;
+          if (plat.type === 'blink' && !isBlinkSolid(plat)) continue;
+          if (plat.type === 'fakeWall') continue;
+          if (plat.y > H + 40) continue;
+          if (aabb(p, plat)) {
+            if (plat.type === 'bounce') {
+              p.y = plat.y - p.h; p.vy = BOUNCE_VEL * p.gravDir; p.onGround = false;
+              p.squashX = 0.72; p.squashY = 1.32; AudioFX.boing();
+              addFloatText(plat.x + plat.w / 2, plat.y - 14, plat.label || "BOING!", "#38e8a8");
+              spawnParticles(plat.x + plat.w / 2, plat.y, '#38e8a8', 10, 160);
+              continue;
+            }
+            if (p.vy > 0) {
+              p.y = plat.y - p.h; p.vy = 0;
+              if (p.gravDir === 1) {
+                p.onGround = true; p.riding = plat;
+                if (!wasOnGround) { p.squashX = 1.22; p.squashY = 0.8; }
+                if (plat.type === 'invisible' && !plat.revealed) {
+                  plat.revealed = true; AudioFX.coin();
+                  addFloatText(plat.x + 25, plat.y - 12, plat.note, "#38e8a8");
+                }
+              }
+            } else if (p.vy < 0) {
+              p.y = plat.y + plat.h; p.vy = 0;
+              if (p.gravDir === -1) {
+                p.onGround = true; p.riding = plat;
+                if (!wasOnGround) { p.squashX = 1.22; p.squashY = 0.8; }
+              }
+            }
+          }
+        }
+
+        if (p.y > H + 30 || p.y + p.h < -50) { killPlayer(); return; }
+
+        // Portals
+        if (state.portalCd <= 0) {
+          for (const pt of lv.portals) {
+            if (aabb(p, pt)) {
+              p.x = pt.tx; p.y = pt.ty; p.vy = 0;
+              state.portalCd = 0.45;
+              AudioFX.portal();
+              spawnParticles(pt.tx + 13, pt.ty + 17, pt.color, 18, 200);
+              addFloatText(pt.tx, pt.ty - 12, "WARP!", pt.color);
+              break;
+            }
+          }
+        }
+
+        // Crushing Ceiling
+        if (lv.crusher) {
+          lv.crusher.y = Math.min(lv.crusher.maxY, lv.crusher.y + lv.crusher.vy * dt);
+          if (p.y < lv.crusher.y + lv.crusher.h - 4) {
+            killPlayer("Crushed by Q4 targets! Too real.");
+            return;
+          }
+        }
+
+        // Shadow Clone
+        if (lv.shadow) {
+          state.shadowTrail.push({ x: p.x, y: p.y });
+          if (state.shadowTrail.length > 68) {
+            const ghost = state.shadowTrail.shift();
+            if (Math.hypot((p.x - ghost.x), (p.y - ghost.y)) < 18) {
+              killPlayer("Caught by your own past mistakes!");
+              return;
+            }
+          }
+        }
+
+        // Fake Checkpoints
+        for (const cp of lv.checkpoints) {
+          if (!cp.triggered && aabb(p, cp)) {
+            cp.triggered = true;
+            AudioFX.fakeWin();
+            state.shake = 10;
+            spawnParticles(cp.x + 12, cp.y + 20, '#ff3b5c', 26, 260);
+            addFloatText(cp.x, cp.y - 14, "FAKE SAVE!", "#ff3b5c");
+            say("HAHA! Did you really think I'd give you a checkpoint?!", "😂", "TRUST ISSUES");
+            const fp = lv.platforms.find(pl => pl.id === cp.fallId);
+            if (fp) fp.triggered = true;
+          }
+        }
+
+        // Switches (Button Gates)
+        for (const sw of lv.switches) {
+          if (!sw.pressed && aabb(p, sw)) {
+            sw.pressed = true;
+            AudioFX.coin();
+            const g = lv.platforms.find(pl => pl.id === sw.gateId);
+            if (g) g.open = true;
+            addFloatText(sw.x, sw.y - 14, "APPROVED!", "#38e8a8");
+            say("Gate unlocked! Hurry down before HR changes their mind!", "🔓", "ACCESS GRANTED");
+          }
+        }
+
+        // Shy Door
+        if (lv.door.shy) {
+          const dist = Math.hypot((lv.door.x + 21) - (p.x + 13), (lv.door.y + 32) - (p.y + 17));
+          if (lv.door.phase === 0 && dist < 110) {
+            lv.door.phase = 1; AudioFX.trap();
+            addFloatText(lv.door.x, lv.door.y - 14, "AAAH!", "#38e8a8");
+            say("You startled it! Go catch it!", "😱", "SHY DOOR");
+            if (lv.spikes[0]) lv.spikes[0].hidden = false;
+          } else if (lv.door.phase === 1) {
+            lv.door.x += 340 * dt;
+            if (lv.door.x >= 870) { lv.door.x = 870; lv.door.phase = 2; }
+          } else if (lv.door.phase === 2 && dist < 105) {
+            lv.door.phase = 3; lv.door.vx = -290; lv.door.vy = -440; AudioFX.boing();
+            addFloatText(lv.door.x - 20, lv.door.y - 20, "PERSONAL SPACE!", "#ffb84d");
+            say("It jumped right over you! Corner it!", "😂", "SHY DOOR");
+          } else if (lv.door.phase === 3) {
+            lv.door.x += lv.door.vx * dt; lv.door.vy += 1200 * dt; lv.door.y += lv.door.vy * dt;
+            if (lv.door.y >= 366) {
+              lv.door.y = 366; lv.door.vy = 0; lv.door.vx = 0; lv.door.phase = 4;
+              addFloatText(lv.door.x, lv.door.y - 14, "*panting*", "#9aa3b8");
+            }
+          }
+        }
+
+        // Sawblades
+        for (const saw of lv.saws) {
+          if (!saw.active && p.x > 130) {
+            saw.active = true;
+            say(`${saw.label} HAS ARRIVED. RUN!`, "😱", "ALERT");
+          }
+          if (saw.active) {
+            saw.x += saw.vx * dt;
+            if (saw.vy) saw.y += saw.vy * dt;
+            saw.angle += 8 * dt;
+            if (Math.hypot((p.x + p.w / 2) - saw.x, (p.y + p.h / 2) - saw.y) < saw.r + 10) {
+              killPlayer(`Crushed by ${saw.label}. Painfully relatable.`);
+              return;
+            }
+          }
+        }
+
+        // Lasers
+        for (const lz of lv.lasers) {
+          if (isLaserActive(lz) && aabb(p, lz)) {
+            killPlayer("Zapped by the firewall! Timing is everything.");
+            return;
+          }
+        }
+
+        if (lv.fakeBanner && lv.fakeBanner.active) {
+          lv.fakeBanner.y = Math.min(82, lv.fakeBanner.y + 380 * dt);
+        }
+
+        // Coins
+        for (const c of lv.coins) {
+          if (c.collected) continue;
+          if (Math.hypot((p.x + p.w / 2) - c.x, (p.y + p.h / 2) - c.y) < c.r + 16) {
+            c.collected = true;
+            if (c.fake) {
+              AudioFX.trap(); say(c.msg, "🤑", "BAIT TAKEN");
+              addFloatText(c.x - 30, c.y - 16, "IT'S A TRAP!", "#ff3b5c");
+              const bs = lv.spikes.find(sp => sp.id === 'bait1');
+              if (bs) bs.hidden = false;
+            } else {
+              AudioFX.coin(); spawnParticles(c.x, c.y, '#ffd166', 14, 180);
+              if (c.msg) say(c.msg, "😇", "FREE COIN");
+            }
+          }
+        }
+
+        // Spikes
+        for (const s of lv.spikes) {
+          if (s.attachTo) {
+            const host = lv.platforms.find(pl => pl.id === s.attachTo);
+            if (host) { s.x = host.x + s.offsetX; s.curY = host.y - s.h; }
+          }
+          if (s.slideVx) {
+            s.x += s.slideVx * dt;
+            if (s.x < 615) s.slideVx = 0;
+          }
+          if (!s.hidden) {
+            if (s.curY !== s.activeY) {
+              const spd = s.speed || 280;
+              if (s.curY > s.activeY) s.curY = Math.max(s.activeY, s.curY - spd * dt);
+              else s.curY = Math.min(s.activeY, s.curY + spd * dt);
+            }
+            const hitbox = { x: s.x + 4, y: s.curY + 5, w: s.w - 8, h: s.h - 6 };
+            if (aabb(p, hitbox)) { killPlayer(); return; }
+          }
+        }
+
+        // Door collision
+        if (aabb(p, lv.door)) {
+          if (lv.door.fakeFinal && !lv.door.triggered) {
+            lv.door.triggered = true; AudioFX.fakeWin(); state.shake = 10;
+            if (lv.fakeBanner) lv.fakeBanner.active = true;
+            if (lv.realPortal) lv.realPortal.active = true;
+            lv.platforms.forEach(pl => { if (pl.type === 'appearing') pl.visible = true; });
+            p.vy = -520; p.vx = -220;
+            const fs = lv.spikes.find(sp => sp.id === 'finalSpike');
+            if (fs) { fs.hidden = false; fs.slideVx = -240; }
+            say("HAHA! Did you REALLY think it was that easy? The REAL exit is back on the left!", "😈", "FAKE VICTORY™");
+            spawnParticles(lv.door.x + 20, lv.door.y + 30, '#ffd166', 24, 240);
+          } else if (!lv.door.fakeFinal) {
+            completeLevel(); return;
+          }
+        }
+
+        if (lv.realPortal && lv.realPortal.active && aabb(p, lv.realPortal)) {
+          completeLevel(); return;
+        }
+      }
+
+      // =========================================================
+      // WORLD BACKGROUNDS
+      // =========================================================
+      function drawWorldBackground(theme) {
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, theme.bg1);
+        bgGrad.addColorStop(1, theme.bg2);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+        const t = state.worldTime;
+
+        if (theme.style === 'cubicle') {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.04)';
+          for (let wx = 40; wx < W; wx += 220) {
+            ctx.fillRect(wx, 35, 160, 210);
+            ctx.fillStyle = 'rgba(255,255,255,0.03)';
+            for (let by = 50; by < 235; by += 18) ctx.fillRect(wx + 8, by, 144, 3);
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.04)';
+          }
+        } else if (theme.style === 'coffee') {
+          for (let bx = 120; bx < W; bx += 240) {
+            ctx.strokeStyle = 'rgba(255, 184, 77, 0.25)'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(bx, 75); ctx.stroke();
+            const g = ctx.createRadialGradient(bx, 85, 4, bx, 85, 75);
+            g.addColorStop(0, 'rgba(255, 196, 92, 0.32)'); g.addColorStop(1, 'rgba(255, 184, 77, 0)');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(bx, 85, 75, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(bx, 82, 6, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (theme.style === 'rain') {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+          [180, 260, 140, 300, 210, 270, 160, 240, 190].forEach((h, i) => ctx.fillRect(i * 110, H - h, 98, h));
+          ctx.strokeStyle = 'rgba(147, 197, 253, 0.16)'; ctx.lineWidth = 1.5;
+          for (let i = 0; i < 38; i++) {
+            const rx = ((i * 89 + t * 90) % (W + 80)) - 40;
+            const ry = ((i * 53 + t * 420) % (H + 60)) - 30;
+            ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 8, ry + 22); ctx.stroke();
+          }
+        } else if (theme.style === 'neon') {
+          ctx.strokeStyle = 'rgba(244, 114, 182, 0.12)'; ctx.lineWidth = 1;
+          for (let y = 260; y < H; y += 26) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+          for (let x = -200; x <= W + 200; x += 90) { ctx.beginPath(); ctx.moveTo(W / 2, 260); ctx.lineTo(x, H); ctx.stroke(); }
+        } else if (theme.style === 'blueprint') {
+          ctx.strokeStyle = 'rgba(224, 242, 254, 0.08)'; ctx.lineWidth = 1;
+          for (let gx = 0; gx < W; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+          for (let gy = 0; gy < H; gy += 32) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+        } else if (theme.style === 'sunset') {
+          const sunG = ctx.createRadialGradient(W / 2, 230, 15, W / 2, 230, 160);
+          sunG.addColorStop(0, 'rgba(251, 146, 60, 0.35)'); sunG.addColorStop(1, 'rgba(251, 146, 60, 0)');
+          ctx.fillStyle = sunG; ctx.beginPath(); ctx.arc(W / 2, 230, 160, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(251, 146, 60, 0.18)'; ctx.beginPath(); ctx.arc(W / 2, 230, 82, 0, Math.PI * 2); ctx.fill();
+        } else if (theme.style === 'terminal') {
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.04)';
+          for (let y = 0; y < H; y += 6) ctx.fillRect(0, y, W, 2);
+          ctx.fillStyle = 'rgba(52, 211, 153, 0.09)'; ctx.font = '700 12px monospace';
+          for (let i = 0; i < 16; i++) ctx.fillText(i % 2 === 0 ? '01' : '10', i * 62 + 16, (t * 55 + i * 71) % H);
+        } else if (theme.style === 'gold') {
+          ctx.fillStyle = 'rgba(255, 209, 102, 0.16)';
+          for (let i = 0; i < 24; i++) {
+            ctx.beginPath(); ctx.arc((i * 97 + Math.sin(t + i) * 18) % W, H - ((t * 24 + i * 43) % H), 2.5, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+
+      // =========================================================
+      // RENDERING
+      // =========================================================
+      function draw() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const rect = stageWrap.getBoundingClientRect();
+        const cw = Math.max(1, Math.floor(rect.width * dpr));
+        const ch = Math.max(1, Math.floor(rect.height * dpr));
+        if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+
+        ctx.save();
+        ctx.scale(cw / W, ch / H);
+
+        if (state.shake > 0) ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
+
+        const lv = state.level;
+        const theme = lv ? lv.theme : THEMES.cubicle;
+        drawWorldBackground(theme);
+        if (!lv) { ctx.restore(); return; }
+
+        // Watermark
+        ctx.fillStyle = 'rgba(255,255,255,0.04)';
+        ctx.font = '900 130px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(String(lv.id).padStart(2, '0'), W / 2, 270);
+
+        // Wind visual streaks
+        if (isWindActive(lv.wind)) {
+          ctx.strokeStyle = 'rgba(253, 186, 116, 0.45)'; ctx.lineWidth = 2;
+          for (let i = 0; i < 16; i++) {
+            const wx = W - ((state.worldTime * 620 + i * 110) % (W + 120));
+            const wy = 40 + (i * 31) % (H - 80);
+            ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 55, wy); ctx.stroke();
+          }
+          ctx.fillStyle = '#fb923c'; ctx.font = '900 16px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('◄◄◄ STRONG HEADWIND! ◄◄◄', W / 2, 42);
+        }
+
+        // Zones
+        for (const z of lv.zones) {
+          if (z.type === 'reverse') {
+            ctx.fillStyle = 'rgba(167, 139, 250, 0.11)'; ctx.fillRect(z.x, z.y, z.w, z.h);
+            ctx.strokeStyle = 'rgba(167, 139, 250, 0.45)'; ctx.setLineDash([8, 6]); ctx.lineWidth = 2;
+            ctx.strokeRect(z.x, z.y, z.w, z.h); ctx.setLineDash([]);
+          } else if (z.type === 'gravFlip') {
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.22)'; ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+            roundRect(ctx, z.x, z.y, z.w, z.h, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#bae6fd'; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(z.targetGrav < 0 ? '▲ UP' : '▼ DN', z.x + z.w / 2, z.y + 25);
+          } else if (z.type === 'shrink') {
+            ctx.fillStyle = 'rgba(167, 139, 250, 0.28)'; ctx.strokeStyle = '#a78bfa'; ctx.lineWidth = 2;
+            roundRect(ctx, z.x, z.y, z.w, z.h, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ede9fe'; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('MINI', z.x + z.w / 2, z.y + 23);
+          }
+        }
+
+        // Signs & Notes
+        for (const sg of lv.signs) {
+          ctx.fillStyle = sg.color || theme.accent; ctx.font = '800 14px Inter, sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(sg.text, sg.x, sg.y);
+        }
+        for (const dn of lv.decoNotes) {
+          ctx.fillStyle = dn.color; ctx.font = '700 13px Inter, sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(dn.text, dn.x, dn.y);
+        }
+
+        // Tombstones
+        for (const t of state.tombstones) {
+          if (t.lvl !== state.levelIdx) continue;
+          ctx.fillStyle = 'rgba(154, 163, 184, 0.26)'; roundRect(ctx, t.x, t.y, 18, 20, 6); ctx.fill();
+          ctx.fillStyle = 'rgba(15, 16, 22, 0.65)'; ctx.font = '800 9px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('RIP', t.x + 9, t.y + 13);
+        }
+
+        // Portals
+        for (const pt of lv.portals) {
+          ctx.save();
+          ctx.shadowColor = pt.color; ctx.shadowBlur = 16;
+          ctx.fillStyle = pt.color + '33'; ctx.strokeStyle = pt.color; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.ellipse(pt.x + pt.w / 2, pt.y + pt.h / 2, pt.w / 2, pt.h / 2, 0, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+          ctx.fillStyle = '#fff'; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(pt.label || 'WARP', pt.x + pt.w / 2, pt.y - 6);
+          ctx.restore();
+        }
+
+        // Fake Checkpoints
+        for (const cp of lv.checkpoints) {
+          if (cp.triggered) continue;
+          ctx.fillStyle = '#cbd5e1'; ctx.fillRect(cp.x + 4, cp.y, 4, cp.h);
+          ctx.fillStyle = '#38e8a8';
+          ctx.beginPath(); ctx.moveTo(cp.x + 8, cp.y + 2); ctx.lineTo(cp.x + 30, cp.y + 12); ctx.lineTo(cp.x + 8, cp.y + 22); ctx.closePath(); ctx.fill();
+        }
+
+        // Switches
+        for (const sw of lv.switches) {
+          ctx.fillStyle = '#334155'; ctx.fillRect(sw.x - 4, sw.y + 10, sw.w + 8, 8);
+          ctx.fillStyle = sw.pressed ? '#38e8a8' : '#ff3b5c';
+          roundRect(ctx, sw.x, sw.pressed ? sw.y + 7 : sw.y, sw.w, sw.pressed ? 6 : 12, 4); ctx.fill();
+        }
+
+        // Lasers
+        for (const lz of lv.lasers) {
+          if (isLaserActive(lz)) {
+            ctx.save(); ctx.shadowColor = '#ff3b5c'; ctx.shadowBlur = 16;
+            ctx.fillStyle = '#ff3b5c'; ctx.fillRect(lz.x, lz.y, lz.w, lz.h);
+            ctx.fillStyle = '#fff'; ctx.fillRect(lz.x + 4, lz.y, lz.w - 8, lz.h); ctx.restore();
+          } else {
+            ctx.strokeStyle = 'rgba(255, 59, 92, 0.25)'; ctx.setLineDash([4, 6]); ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(lz.x + lz.w / 2, lz.y); ctx.lineTo(lz.x + lz.w / 2, lz.y + lz.h); ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          ctx.fillStyle = '#334155'; ctx.fillRect(lz.x - 4, lz.y - 6, lz.w + 8, 8);
+        }
+
+        // Platforms
+        for (const plat of lv.platforms) {
+          if (plat.type === 'appearing' && !plat.visible) continue;
+          if (plat.type === 'gate' && plat.open) continue;
+          if (plat.y > H + 60) continue;
+
+          if (plat.type === 'gate') {
+            ctx.fillStyle = '#ff3b5c'; ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
+            ctx.fillStyle = '#fff'; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('LOCK', plat.x + plat.w / 2, plat.y + plat.h / 2);
+            continue;
+          }
+          if (plat.type === 'ice') {
+            ctx.fillStyle = '#1e3a5f'; ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
+            ctx.fillStyle = '#93c5fd'; ctx.fillRect(plat.x, plat.y, plat.w, 6);
+            ctx.fillStyle = 'rgba(255,255,255,0.2)';
+            for (let ix = plat.x + 15; ix < plat.x + plat.w - 20; ix += 45) ctx.fillRect(ix, plat.y + 12, 22, 3);
+            continue;
+          }
+          if (plat.type === 'blink') {
+            const solid = isBlinkSolid(plat);
+            const warn = solid && ((state.worldTime + (plat.phase || 0)) % plat.period) > plat.period * 0.52;
+            if (!solid) {
+              ctx.strokeStyle = 'rgba(244, 114, 182, 0.28)'; ctx.setLineDash([5, 5]); ctx.lineWidth = 2;
+              ctx.strokeRect(plat.x, plat.y, plat.w, plat.h); ctx.setLineDash([]);
+            } else {
+              ctx.globalAlpha = warn && Math.floor(state.worldTime * 16) % 2 === 0 ? 0.45 : 1;
+              ctx.fillStyle = '#3b1c4a'; ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 2;
+              roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 6); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+            }
+            continue;
+          }
+          if (plat.type === 'conveyor') {
+            ctx.fillStyle = '#1e293b'; roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 6); ctx.fill();
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.stroke();
+            const dir = Math.sign(plat.pushVx);
+            const offset = ((state.worldTime * 60 * dir) % 24 + 24) % 24;
+            ctx.fillStyle = '#38bdf8'; ctx.font = '900 12px Inter, sans-serif'; ctx.textAlign = 'center';
+            for (let cx = plat.x + 12 + offset; cx < plat.x + plat.w - 10; cx += 24) ctx.fillText(dir > 0 ? '»' : '«', cx, plat.y + 16);
+            continue;
+          }
+          if (plat.type === 'invisible') {
+            if (!plat.revealed) {
+              ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.setLineDash([4, 6]); ctx.strokeRect(plat.x, plat.y, plat.w, plat.h); ctx.setLineDash([]);
+            } else {
+              ctx.fillStyle = '#243b42'; ctx.strokeStyle = '#38e8a8'; ctx.lineWidth = 2;
+              roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 6); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#38e8a8'; ctx.font = '700 11px Inter, sans-serif'; ctx.textAlign = 'center';
+              ctx.fillText(plat.note, plat.x + plat.w / 2, plat.y + 16);
+            }
+            continue;
+          }
+          if (plat.type === 'fakeWall') {
+            ctx.save(); ctx.globalAlpha = plat.revealed ? 0.25 : 0.92;
+            ctx.fillStyle = '#2b2038'; ctx.strokeStyle = theme.trim; ctx.lineWidth = 2;
+            ctx.fillRect(plat.x, plat.y, plat.w, plat.h); ctx.strokeRect(plat.x, plat.y, plat.w, plat.h);
+            ctx.fillStyle = '#fff'; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(plat.label || 'WALL', plat.x + plat.w / 2, plat.y + plat.h / 2); ctx.restore();
+            continue;
+          }
+          if (plat.type === 'bounce') {
+            ctx.fillStyle = '#38e8a8'; roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 5); ctx.fill();
+            ctx.fillStyle = '#0d1a16'; ctx.font = '900 9px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText(plat.label || 'BOING', plat.x + plat.w / 2, plat.y + 10);
+            continue;
+          }
+          if (plat.type === 'popupPlatform') {
+            ctx.fillStyle = '#1f2335'; ctx.strokeStyle = '#ff5d47'; ctx.lineWidth = 2;
+            roundRect(ctx, plat.x, plat.y, plat.w, plat.h, 10); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#ff5d47'; roundRect(ctx, plat.x, plat.y, plat.w, 24, 8); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.font = '800 11px Inter, sans-serif'; ctx.textAlign = 'left';
+            ctx.fillText(plat.title, plat.x + 10, plat.y + 16);
+            ctx.fillStyle = '#d5dcf0'; ctx.font = '600 12px Inter, sans-serif';
+            ctx.fillText(plat.body, plat.x + 10, plat.y + 47);
+            ctx.fillStyle = '#2d334d';
+            roundRect(ctx, plat.x + 10, plat.y + 56, 70, 19, 5); ctx.fill();
+            roundRect(ctx, plat.x + 88, plat.y + 56, 70, 19, 5); ctx.fill();
+            ctx.fillStyle = '#9aa3b8'; ctx.font = '700 10px Inter, sans-serif'; ctx.textAlign = 'center';
+            ctx.fillText('OK', plat.x + 45, plat.y + 69); ctx.fillText('Cry', plat.x + 123, plat.y + 69);
+            continue;
+          }
+
+          let shakeX = (plat.type === 'crumble' && plat.crumbling && plat.timer > 0) ? (Math.random() - 0.5) * 6 : 0;
+          ctx.fillStyle = plat.type === 'appearing' ? '#2c2547' : theme.plat;
+          ctx.fillRect(plat.x + shakeX, plat.y, plat.w, plat.h);
+          ctx.fillStyle = plat.type === 'appearing' ? '#a78bfa' : (plat.type === 'crumble' && plat.crumbling ? '#ff5d47' : theme.trim);
+          ctx.fillRect(plat.x + shakeX, plat.y, plat.w, 5);
+        }
+
+        // Crusher Ceiling
+        if (lv.crusher) {
+          const cr = lv.crusher;
+          ctx.fillStyle = '#2e1624'; ctx.fillRect(0, cr.y, W, cr.h);
+          ctx.fillStyle = '#ff3b5c'; ctx.fillRect(0, cr.y + cr.h - 10, W, 10);
+          ctx.fillStyle = '#ffd166'; ctx.font = '900 22px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(cr.label, W / 2, cr.y + cr.h - 32);
+        }
+
+        // Spikes
+        for (const s of lv.spikes) {
+          if (s.hidden) continue;
+          ctx.fillStyle = '#ff3b5c';
+          const count = Math.max(1, Math.round(s.w / 14)), sw = s.w / count;
+          for (let i = 0; i < count; i++) {
+            const sx = s.x + i * sw;
+            ctx.beginPath();
+            if (s.dir === 'down') { ctx.moveTo(sx, s.curY); ctx.lineTo(sx + sw, s.curY); ctx.lineTo(sx + sw / 2, s.curY + s.h); }
+            else { ctx.moveTo(sx, s.curY + s.h); ctx.lineTo(sx + sw, s.curY + s.h); ctx.lineTo(sx + sw / 2, s.curY); }
+            ctx.closePath(); ctx.fill();
+          }
+        }
+
+        // Coins
+        const pulse = Math.sin(performance.now() / 180) * 3;
+        for (const c of lv.coins) {
+          if (c.collected) continue;
+          ctx.save(); ctx.translate(c.x, c.y + pulse);
+          ctx.fillStyle = '#ffd166'; ctx.beginPath(); ctx.arc(0, 0, c.r, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#ff9f1c'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.fillStyle = '#784400'; ctx.font = '900 13px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('$', 0, 5); ctx.restore();
+        }
+
+        // Sawblades
+        for (const saw of lv.saws) {
+          ctx.save(); ctx.translate(saw.x, saw.y); ctx.rotate(saw.angle);
+          ctx.fillStyle = '#ff3b5c';
+          ctx.beginPath();
+          for (let i = 0; i < 20; i++) {
+            const r = i % 2 === 0 ? saw.r : saw.r - 10, a = (i / 20) * Math.PI * 2;
+            if (i === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r); else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#171923'; ctx.beginPath(); ctx.arc(0, 0, saw.r * 0.52, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          ctx.fillStyle = '#fff'; ctx.font = '800 9px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(saw.label, saw.x, saw.y + 3);
+        }
+
+        // Exit Door & Real Portal
+        drawDoor(lv.door, lv.door.fakeFinal ? '#ffd166' : '#38e8a8', lv.door.shy);
+        if (lv.realPortal && lv.realPortal.active) drawDoor(lv.realPortal, '#38e8a8', false, 'REAL');
+
+        // Shadow Clone Ghost
+        if (lv.shadow && state.shadowTrail.length >= 65) {
+          const g = state.shadowTrail[0];
+          ctx.save(); ctx.globalAlpha = 0.72;
+          ctx.fillStyle = '#a855f7';
+          roundRect(ctx, g.x, g.y, state.player.w, state.player.h, 7); ctx.fill();
+          ctx.fillStyle = '#ff3b5c';
+          ctx.beginPath(); ctx.arc(g.x + 8, g.y + 12, 3, 0, Math.PI * 2); ctx.arc(g.x + 18, g.y + 12, 3, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+
+        // Fake Banner
+        if (lv.fakeBanner && lv.fakeBanner.active) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 209, 102, 0.96)'; roundRect(ctx, W / 2 - 235, lv.fakeBanner.y, 470, 72, 14); ctx.fill();
+          ctx.fillStyle = '#141724'; ctx.font = '900 22px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(lv.fakeBanner.title, W / 2, lv.fakeBanner.y + 33);
+          ctx.font = '700 12.5px Inter, sans-serif'; ctx.fillText(lv.fakeBanner.sub, W / 2, lv.fakeBanner.y + 55);
+          ctx.restore();
+        }
+
+        if (state.player && state.player.alive) drawPlayer(state.player);
+
+        // Lights-Out Spotlight Darkness Mask
+        if (lv.dark && state.player) {
+          const px = state.player.x + state.player.w / 2;
+          const py = state.player.y + state.player.h / 2;
+          const darkG = ctx.createRadialGradient(px, py, 65, px, py, 230);
+          darkG.addColorStop(0, 'rgba(5, 6, 10, 0)');
+          darkG.addColorStop(0.75, 'rgba(5, 6, 10, 0.88)');
+          darkG.addColorStop(1, 'rgba(5, 6, 10, 0.98)');
+          ctx.fillStyle = darkG;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // Particles & Floating Texts (drawn above darkness!)
+        for (const pt of state.particles) {
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
+        }
+        ctx.globalAlpha = 1;
+        for (const ft of state.floatingTexts) {
+          ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
+          ctx.fillStyle = ft.color; ctx.font = '800 14px Inter, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(ft.text, ft.x, ft.y);
+        }
+        ctx.globalAlpha = 1;
+
+        ctx.restore();
+      }
+
+      function drawDoor(d, color, shy = false, tag = 'EXIT') {
+        ctx.save();
+        ctx.shadowColor = color; ctx.shadowBlur = 16;
+        ctx.fillStyle = '#18242a'; ctx.strokeStyle = color; ctx.lineWidth = 3;
+        roundRect(ctx, d.x, d.y, d.w, d.h, 8); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.fillStyle = color; ctx.globalAlpha = 0.2;
+        roundRect(ctx, d.x + 6, d.y + 6, d.w - 12, d.h - 10, 5); ctx.fill(); ctx.globalAlpha = 1;
+        if (shy) {
+          ctx.fillStyle = '#fff';
+          ctx.beginPath(); ctx.arc(d.x + 14, d.y + 24, 4, 0, Math.PI * 2); ctx.arc(d.x + 28, d.y + 24, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#111';
+          ctx.beginPath(); ctx.arc(d.x + 13, d.y + 24, 2, 0, Math.PI * 2); ctx.arc(d.x + 27, d.y + 24, 2, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = color; ctx.beginPath(); ctx.arc(d.x + d.w - 10, d.y + d.h / 2, 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = color; ctx.font = '800 10px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(tag, d.x + d.w / 2, d.y - 6); ctx.restore();
+      }
+
+      function drawPlayer(p) {
+        ctx.save();
+        ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+        const sc = p.shrunk ? 0.58 : 1;
+        ctx.scale(p.squashX * sc, p.squashY * p.gravDir * sc);
+
+        ctx.fillStyle = '#ff5d47';
+        roundRect(ctx, -13, -17, 26, 34, 7); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        roundRect(ctx, -10, -14, 20, 8, 4); ctx.fill();
+
+        const eyeOff = p.facing * 3;
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(-5 + eyeOff, -4, 4.2, 0, Math.PI * 2); ctx.arc(6 + eyeOff, -4, 4.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#11131c';
+        ctx.beginPath(); ctx.arc(-4.2 + eyeOff * 1.2, -4, 2.1, 0, Math.PI * 2); ctx.arc(6.8 + eyeOff * 1.2, -4, 2.1, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = '#11131c'; ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (!p.onGround) ctx.arc(eyeOff, 7, 2.8, 0, Math.PI * 2);
+        else { ctx.moveTo(-4 + eyeOff, 7); ctx.lineTo(5 + eyeOff, 7); }
+        ctx.stroke(); ctx.restore();
+      }
+
+      function roundRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y); c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y); c.closePath();
+      }
+
+      function loop(ts) {
+        const dt = Math.min(0.033, (ts - state.lastTime) / 1000 || 0.016);
+        state.lastTime = ts;
+        update(dt);
+        draw();
+        state.rafId = requestAnimationFrame(loop);
+      }
+
+      function startLoop() {
+        if (state.rafId) cancelAnimationFrame(state.rafId);
+        state.lastTime = performance.now();
+        state.rafId = requestAnimationFrame(loop);
+      }
+
+      // =========================================================
+      // INPUT HANDLERS
+      // =========================================================
+      window.addEventListener('keydown', (e) => {
+        const code = e.code;
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(code)) e.preventDefault();
+        AudioFX.unlock();
+        if (code === 'KeyM') { toggleMute(); return; }
+        if (code === 'KeyR' && state.mode === 'playing') {
+          loadLevel(state.levelIdx, false);
+          say("Fresh start! Surely this time will be different.", "🔄", "RETRY");
+          return;
+        }
+        if (state.mode !== 'playing') return;
+        if (code === 'ArrowLeft' || code === 'KeyA') input.left = true;
+        if (code === 'ArrowRight' || code === 'KeyD') input.right = true;
+        if (code === 'ArrowUp' || code === 'KeyW' || code === 'Space') {
+          if (!input.jump) input.jumpBuffer = JUMP_BUFFER;
+          input.jump = true;
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        const code = e.code;
+        if (code === 'ArrowLeft' || code === 'KeyA') input.left = false;
+        if (code === 'ArrowRight' || code === 'KeyD') input.right = false;
+        if (code === 'ArrowUp' || code === 'KeyW' || code === 'Space') input.jump = false;
+      });
+
+      function bindTouch(el, onDown, onUp) {
+        const start = (e) => { e.preventDefault(); AudioFX.unlock(); el.classList.add('pressed'); onDown(); };
+        const end = (e) => { e.preventDefault(); el.classList.remove('pressed'); onUp(); };
+        el.addEventListener('pointerdown', start); el.addEventListener('pointerup', end);
+        el.addEventListener('pointerleave', end); el.addEventListener('pointercancel', end);
+      }
+
+      bindTouch(touchLeft, () => { input.left = true; }, () => { input.left = false; });
+      bindTouch(touchRight, () => { input.right = true; }, () => { input.right = false; });
+      bindTouch(touchJump, () => {
+        if (!input.jump) input.jumpBuffer = JUMP_BUFFER;
+        input.jump = true;
+      }, () => { input.jump = false; });
+
+      function toggleMute() {
+        AudioFX.muted = !AudioFX.muted;
+        btnMute.textContent = AudioFX.muted ? '🔇' : '🔊';
+      }
+
+      btnMute.addEventListener('click', () => { AudioFX.unlock(); toggleMute(); });
+
+      btnRestart.addEventListener('click', () => {
+        AudioFX.unlock();
+        if (state.mode === 'playing' || state.mode === 'dead') {
+          loadLevel(state.levelIdx, false); state.mode = 'playing';
+          say("Resetting! Pretend that last attempt never happened.", "🔄", "RETRY");
+        }
+      });
+
+      btnStartGame.addEventListener('click', () => {
+        AudioFX.unlock();
+        startOverlay.classList.add('hidden');
+        state.deaths = 0; state.trust = 100; state.elapsed = 0; state.tombstones = [];
+        loadLevel(0, true); state.mode = 'playing';
+      });
+
+      btnPlayAgain.addEventListener('click', () => {
+        AudioFX.unlock();
+        victoryOverlay.classList.add('hidden');
+        state.deaths = 0; state.trust = 100; state.elapsed = 0; state.tombstones = [];
+        loadLevel(0, true); state.mode = 'playing';
+      });
+
+      window.addEventListener('resize', draw);
+
+      window.onload = function () {
+        loadLevel(0, true);
+        draw();
+        startLoop();
+      };
+    })();
+  </script>
+</body>
+</html>
